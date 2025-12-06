@@ -1,0 +1,17 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'product_category.freezed.dart';
+part 'product_category.g.dart';
+
+@freezed
+class ProductCategory with _$ProductCategory {
+  const factory ProductCategory({
+    required String id,
+    required String name,
+    String? description,
+    @JsonKey(name: 'created_at') DateTime? createdAt,
+  }) = _ProductCategory;
+
+  factory ProductCategory.fromJson(Map<String, dynamic> json) =>
+      _$ProductCategoryFromJson(json);
+}
